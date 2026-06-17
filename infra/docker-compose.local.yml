@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: ../services/api
+    env_file:
+      - ../services/api/.env.example
+    ports:
+      - "3000:3000"
+    depends_on:
+      - ai-service
+
+  ai-service:
+    build:
+      context: ../services/ai-service
+    env_file:
+      - ../services/ai-service/.env.example
+    ports:
+      - "8000:8000"
